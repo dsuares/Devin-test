@@ -12,6 +12,8 @@ psycopg = {extras = ["binary"], version = "^3.3.2"}
 pydantic = "^2.12.5"
 python-jose = {extras = ["cryptography"], version = "^3.5.0"}
 passlib = {extras = ["bcrypt"], version = "^1.7.4"}
+supabase = "^2.27.3"
+python-dotenv = "^1.2.1"
 
 
 [build-system]

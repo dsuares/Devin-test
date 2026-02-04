@@ -10,8 +10,16 @@ from app.models import (
     DashboardData, TenantDashboardData, MonthlyEarning, TenantMonthlyEarning,
     UserRole, PaymentStatus, PaymentType
 )
-from app.database import db, User, Property, Payment
 from app.auth import create_access_token, get_current_user
+import os
+from dotenv import load_dotenv
+
+load_dotenv('.env.local')
+
+if os.getenv('SUPABASE_URL') and os.getenv('SUPABASE_KEY'):
+    from app.supabase_db import db, User, Property, Payment
+else:
+    from app.database import db, User, Property, Payment
 
 app = FastAPI()
 

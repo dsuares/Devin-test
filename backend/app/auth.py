@@ -3,9 +3,17 @@ from typing import Optional
 from jose import JWTError, jwt
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
-from app.database import db, User
+import os
+from dotenv import load_dotenv
 
-SECRET_KEY = "your-secret-key-change-in-production-12345"
+load_dotenv('.env.local')
+
+if os.getenv('SUPABASE_URL') and os.getenv('SUPABASE_KEY'):
+    from app.supabase_db import db, User
+else:
+    from app.database import db, User
+
+SECRET_KEY = os.getenv('JWT_SECRET_KEY', "your-secret-key-change-in-production-12345")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 24 * 7  # 7 days
 
