@@ -11,7 +11,7 @@ import { Badge } from '@/components/ui/badge';
 import { ArrowLeft, Check, X, ClipboardList } from 'lucide-react';
 
 export function ReviewPaymentsPage() {
-  const { logout } = useAuth();
+  useAuth();
   const navigate = useNavigate();
   const [properties, setProperties] = useState<Property[]>([]);
   const [selectedPropertyId, setSelectedPropertyId] = useState<number | null>(null);

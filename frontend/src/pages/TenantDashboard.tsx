@@ -15,7 +15,7 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, Responsive
 import { LogOut, Plus, Home, DollarSign } from 'lucide-react';
 
 export function TenantDashboard() {
-  const { user, logout } = useAuth();
+  const { logout } = useAuth();
   const navigate = useNavigate();
   const [dashboardData, setDashboardData] = useState<TenantDashboardData | null>(null);
   const [loading, setLoading] = useState(true);
